@@ -1,0 +1,6 @@
+{
+  "name": "DrishtiPath",
+  "description": "High-contrast, voice-first accessibility navigation app with offline street hazard alerts, clock-face public infrastructure guides, and one-click travel assistance.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

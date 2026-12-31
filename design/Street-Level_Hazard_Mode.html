@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Street-Level Hazard Mode — DrishtiPath</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="62b6a4e123f03214===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD600',
+        'on-primary': '#000000',
+        'secondary': '#FFFFFF',
+        'on-secondary': '#000000',
+        'surface': '#000000',
+        'surface-container': '#121212',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#E5E5E5',
+        'outline': '#FFFFFF',
+        'outline-variant': '#525252',
+        'error': '#FF3B30',
+        'on-error': '#000000',
+        'success': '#00E676',
+        'on-success': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Archivo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Recursive:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-surface flex flex-col justify-between p-page-margin gap-gutter-md">
+
+    <!-- Top Status Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-sm bg-surface-container border-2 border-outline rounded-md px-gutter-md py-gutter-sm">
+      <div class="flex items-center gap-gutter-sm" role="status">
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="w-3.5 h-3.5 rounded-full bg-success inline-block shrink-0" aria-hidden="true"></span>
+        <span class="font-label text-label-sm text-on-surface uppercase tracking-wide" data-design-text-token="label-sm">
+          STREET GUARD • OFFLINE LOCAL AI
+        </span>
+      </div>
+      <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center bg-surface border-2 border-primary rounded-sm px-gutter-sm py-gutter-xs">
+        <span class="font-label text-label-sm text-primary uppercase tabular-nums" data-design-text-token="label-sm">LOW-RES CAM • 4 FPS</span>
+      </span>
+    </header>
+
+    <!-- Main Split View: Upper 45% Camera + Lower 55% Alert & Controls -->
+    <main class="flex-1 flex flex-col gap-gutter-md">
+
+      <!-- Upper 45%: Low-Resolution Street Camera View with High-Contrast Red Bounding Boxes -->
+      <section aria-label="Offline camera hazard detection" class="relative w-full h-[280px] bg-surface-container border-4 border-outline rounded-md overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBuRie9uOmEZJs4wCPyivBSDL_glfmjTRqNLjeuTEHcnE8kDfcJ_bqfzUieTyX2HaixY7rvV8d9ngbuWIPMfYELqvVUSkUswJguox0jy5tXMCCI0wEGJyZ_M-fOPKqZFvNsfyieSiHtlh0SiXlrP_U9lvKnBFRJTQRxks7AuvKOgLIQcMHoJEj5EfK7T-2Mof1TklZddlXpS-CRz6Hxmq3KqpWw80856SYSV_3gl-pNtLoIiyYK_cTtBw3RPA" alt="Low-resolution Indian street camera view showing an open manhole ahead and an approaching motorbike on the left" class="w-full h-full object-cover opacity-85" data-stitch-original-src="bf8b76056cca2310===../../images/chennai_street_cam.jpg">
+
+        <!-- Bounding Box 1: Wrong-Way Bike Left -->
+        <div class="absolute top-6 left-2 w-[148px] h-[112px] border-4 border-error rounded-sm pointer-events-none flex flex-col justify-start">
+          <span class="bg-error text-on-error font-label text-label-sm px-gutter-xs py-gutter-xs uppercase leading-none" data-design-text-token="label-sm">
+            WRONG-WAY BIKE — LEFT
+          </span>
+        </div>
+
+        <!-- Bounding Box 2: Open Manhole 3m Ahead -->
+        <div class="absolute bottom-4 right-4 w-[210px] h-[118px] border-4 border-error rounded-sm pointer-events-none flex flex-col justify-start">
+          <span class="bg-error text-on-error font-label text-label-sm px-gutter-xs py-gutter-xs uppercase leading-none tabular-nums" data-design-text-token="label-sm">
+            OPEN MANHOLE — 3m AHEAD
+          </span>
+        </div>
+      </section>
+
+      <!-- Lower 55%: Giant High-Contrast Red Alert Banner -->
+      <section aria-label="Critical hazard alert" class="flex-1 flex flex-col justify-between gap-gutter-md">
+        <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="error" class="w-full bg-error text-on-error border-4 border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-5xl shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">warning</span>
+            <h1 class="font-display text-display-lg-mobile uppercase leading-tight tabular-nums" data-design-text-token="display-lg-mobile">
+              STOP: OPEN MANHOLE 3 METERS AHEAD
+            </h1>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t-2 border-on-error">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-3xl shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">volume_up</span>
+              <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Speaking...</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-3xl shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">vibration</span>
+              <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Haptic Alert ON</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pause Navigation Button -->
+        <button id="pause-nav-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full min-h-[80px] bg-surface text-on-surface border-4 border-outline rounded-md px-gutter-xl py-gutter-lg flex items-center justify-center gap-gutter-md transition-colors duration-state-change focus-visible:outline focus-visible:outline-4 focus-visible:outline-primary active:bg-surface-container">
+          <span id="pause-nav-icon" class="material-symbols-outlined text-3xl" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">pause_circle</span>
+          <span id="pause-nav-label" class="font-label text-label-lg uppercase tracking-wide" data-design-text-token="label-lg">PAUSE NAVIGATION</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Persistent Bottom Voice Bar -->
+    <footer>
+      <button id="voice-bar-btn" data-component-id="button-voice-bar" data-component-type="button" data-component-variant="voice-bar" type="button" class="w-full min-h-[80px] bg-surface-container text-primary border-4 border-primary rounded-md px-gutter-lg py-gutter-md flex items-center justify-center gap-gutter-md transition-colors duration-state-change focus-visible:outline focus-visible:outline-4 focus-visible:outline-outline active:bg-surface">
+        <span class="material-symbols-outlined text-4xl" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">mic</span>
+        <span id="voice-bar-label" class="font-label text-label-lg uppercase tracking-wide" data-design-text-token="label-lg">TAP &amp; SPEAK</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var pauseBtn = document.getElementById('pause-nav-btn');
+      var pauseLabel = document.getElementById('pause-nav-label');
+      var pauseIcon = document.getElementById('pause-nav-icon');
+      var paused = false;
+
+      if (pauseBtn) {
+        pauseBtn.addEventListener('click', function () {
+          paused = !paused;
+          pauseLabel.textContent = paused ? 'RESUME NAVIGATION' : 'PAUSE NAVIGATION';
+          pauseIcon.textContent = paused ? 'play_circle' : 'pause_circle';
+        });
+      }
+
+      var voiceBtn = document.getElementById('voice-bar-btn');
+      var voiceLabel = document.getElementById('voice-bar-label');
+      var listening = false;
+      if (voiceBtn) {
+        voiceBtn.addEventListener('click', function () {
+          listening = !listening;
+          voiceLabel.textContent = listening ? 'LISTENING... SPEAK NOW' : 'TAP & SPEAK';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
